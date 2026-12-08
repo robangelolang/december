@@ -1,0 +1,193 @@
+
+:root {
+  --bg: #0f2a22;        /* deep pine green background */
+  --bg-glow: #1f4a38;   /* lighter green glow at the top */
+  --paper: #fff8ee;     /* polaroid + letter paper */
+  --blush: #f3d9d4;     /* soft text color */
+  --accent: #c8323c;    /* christmas red */
+  --green: #2f7a55;     /* holly green */
+  --gold: #f4d27a;      /* gold */
+  --ink: #2c2a2a;       /* text on paper */
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% -10%, var(--bg-glow) 0%, transparent 60%),
+    var(--bg);
+  color: var(--blush);
+  font-family: "Fraunces", Georgia, serif;
+  overflow-x: hidden;
+  padding-bottom: 80px;
+}
+
+.lights {
+  position: relative;
+  height: 56px;
+  display: flex; justify-content: space-between;
+  padding: 0 6px;
+}
+.lights::before {                 /* the wire */
+  content: ""; position: absolute; left: 0; right: 0; top: 6px;
+  border-top: 2px solid #1a1a1a;
+}
+.bulb {
+  position: relative;
+  width: 12px; height: 18px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--c);
+  box-shadow: 0 0 12px 3px var(--c);
+  animation: twinkle 1.8s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+.bulb::before {                   /* bulb cap */
+  content: ""; position: absolute; top: -5px; left: 2px;
+  width: 8px; height: 6px; background: #333; border-radius: 2px;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .35; box-shadow: 0 0 4px 1px var(--c); }
+}
+
+
+.snow {
+  position: fixed; top: -20px; pointer-events: none; z-index: 4;
+  color: #fff; opacity: .85;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to { transform: translate(var(--drift), 108vh) rotate(180deg); }
+}
+
+.hero { text-align: center; padding: 20px 20px 24px; }
+.names { font-family: "Caveat", cursive; font-size: 1.6rem; color: var(--gold); }
+.hero h1 {
+  font-size: clamp(2.2rem, 8vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 6px 0 12px;
+  color: var(--paper);
+}
+.counter { font-style: italic; opacity: .85; }
+
+
+.line { position: relative; padding: 30px 12px 10px; }
+.string {
+  position: absolute; left: -5%; right: -5%; top: 38px; height: 60px;
+  border-bottom: 2px solid rgba(244, 210, 122, .6);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.photos {
+  position: relative;
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 26px 22px;
+  max-width: 1000px; margin: 0 auto;
+}
+
+.polaroid {
+  position: relative; margin-top: 18px;
+  width: 190px;
+  background: var(--paper);
+  padding: 10px 10px 8px;
+  border-radius: 3px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .5);
+  color: var(--ink);
+  transform-origin: top center;
+  transform: rotate(var(--tilt));
+  animation: sway 5s ease-in-out infinite;
+  animation-delay: var(--delay);
+  cursor: pointer;
+  transition: transform .25s;
+}
+.polaroid::before {               /* clothespin (red) */
+  content: ""; position: absolute; top: -14px; left: 50%;
+  width: 14px; height: 30px; margin-left: -7px;
+  background: var(--accent); border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.4);
+}
+.polaroid:nth-child(even)::before { background: var(--green); }  /* alternate green pins */
+.polaroid img {
+  display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  background: var(--blush);
+}
+.polaroid p {
+  font-family: "Caveat", cursive; font-size: 1.35rem; font-weight: 700;
+  text-align: center; padding-top: 6px;
+}
+.polaroid:hover { animation-play-state: paused; transform: rotate(0deg) scale(1.08); z-index: 2; }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(calc(var(--tilt) - 1.5deg)); }
+  50%      { transform: rotate(calc(var(--tilt) + 1.5deg)); }
+}
+
+.mail { display: grid; place-items: center; padding: 50px 20px 0; }
+
+.envelope {
+  position: relative; width: 240px; height: 160px;
+  background: var(--paper); border: 0; border-radius: 6px;
+  box-shadow: 0 14px 30px rgba(0,0,0,.5);
+  cursor: pointer; font: inherit;
+  transition: transform .2s;
+  overflow: hidden;
+}
+.envelope::after {             
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px;
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 10px, #fff 10px 20px);
+}
+.envelope:hover { transform: translateY(-4px); }
+.envelope:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+.flap {
+  position: absolute; inset: 0 0 auto 0; height: 95px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform .5s;
+}
+.seal {
+  position: absolute; left: 50%; top: 70px; margin-left: -22px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--gold); color: var(--accent);
+  display: grid; place-items: center; font-size: 1.3rem;
+  box-shadow: 0 3px 8px rgba(0,0,0,.4);
+  transition: opacity .3s;
+}
+.hint {
+  position: absolute; bottom: 20px; left: 0; right: 0;
+  font-family: "Caveat", cursive; font-size: 1.3rem; color: var(--ink);
+}
+.envelope.open .flap { transform: rotateX(180deg); }
+.envelope.open .seal { opacity: 0; }
+
+
+.letter {
+  width: min(520px, 100%); margin-top: 28px; padding: 30px 28px 26px;
+  background: var(--paper); color: var(--ink); border-radius: 4px;
+  border-top: 8px solid var(--accent);
+  box-shadow: 0 14px 30px rgba(0,0,0,.5);
+  background-image: repeating-linear-gradient(transparent 0 33px, rgba(47,122,85,.22) 33px 34px);
+}
+.letter:not([hidden]) { animation: slide .6s ease-out; }
+@keyframes slide { from { opacity: 0; transform: translateY(-40px); } }
+
+.letter-text {
+  font-family: "Caveat", cursive; font-size: 1.6rem; line-height: 34px;
+  white-space: pre-wrap;
+}
+.sign { font-family: "Caveat", cursive; font-size: 1.8rem; font-weight: 700; text-align: right; margin-top: 14px; color: var(--accent); }
+
+
+.heart {
+  position: fixed; bottom: -30px; pointer-events: none; z-index: 5;
+  color: var(--accent); opacity: .85;
+  animation: rise linear forwards;
+}
+@keyframes rise { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid, .bulb, .letter:not([hidden]) { animation: none; }
+  .snow { display: none; }
+}

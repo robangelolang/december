@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Monthsary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="december.css">
+</head>
+<body>
+
+  
+  <div class="lights" id="lights" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="names" id="names"></p>
+    <h1 id="title"></h1>
+    <p class="counter" id="counter"></p>
+  </header>
+
+
+  <section class="line" aria-label="Our photos">
+    <div class="string"></div>
+    <div class="photos" id="photos"></div>
+  </section>
+
+ 
+  <section class="mail">
+    <button class="envelope" id="envelope" aria-expanded="false">
+      <span class="flap"></span>
+      <span class="seal">♥</span>
+      <span class="hint" id="hint">tap to open</span>
+    </button>
+
+    <article class="letter" id="letter" hidden>
+      <p class="letter-text" id="message"></p>
+      <p class="sign" id="sign"></p>
+    </article>
+  </section>
+
+  <script src="december.js"></script>
+</body>
+</html>

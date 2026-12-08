@@ -1,0 +1,17 @@
+# Windows system files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# VS Code settings
+.vscode/
+
+# Private or secret files
+.env
+*.key
+*.pem
+
+# Logs and temp files
+*.log
+*.tmp
+node_modules/
