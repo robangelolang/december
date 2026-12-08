@@ -11,7 +11,7 @@ const CONFIG = {
 
   
   message:
-    "Merry Christmas baba ko,\n" +
+    "Happy monthsarry baba ko,\n" +
     "\n" +
     "Thank you for every laugh, every late-night chat/call, every kulitan, every little moment.\n" +
     "You are the best gift I got this year and all the years to come.\n" + 
